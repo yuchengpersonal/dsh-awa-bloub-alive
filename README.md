@@ -1,27 +1,35 @@
-English | [简体中文](README.zh-CN.md)
+[English](README.md) | [简体中文](README.zh-CN.md)
 
 # Bloub Alive desktop pet
 
-A Bloub desktop pet for DeepSeek Harness (DSH) whose expressions and motion follow **real Agent activity**, rendered by the **official Bloub WebGL 2 player**. It breathes while waiting, leans in when work starts, looks up while thinking, pulses while streaming an answer, scans while running a tool, pauses when it needs your confirmation, and celebrates or reacts when a turn finishes.
+[![CI](https://github.com/xia-shang/dsh-awa-bloub-alive/actions/workflows/ci.yml/badge.svg)](https://github.com/xia-shang/dsh-awa-bloub-alive/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/dsh-awa-bloub-alive.svg)](https://www.npmjs.com/package/dsh-awa-bloub-alive)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-The default look is a purple **Cloud** with the **Holo sticker** finish. The full appearance catalog comes from the official Web core: 14 shapes, 11 colors, 4 finishes, and interactive plush brushing.
+A Bloub desktop pet for DeepSeek Harness (DSH) whose expressions and motion follow **real Agent activity**. The pet is rendered by the **official Bloub WebGL 2 player**, so it breathes while waiting, leans in when work starts, looks up while thinking, pulses while streaming an answer, scans while running a tool, pauses when it needs your confirmation, and celebrates or reacts when a turn finishes.
 
-> This is an independent third-party DSH plugin, not an official AwAUI, meowsora/bloub, or DeepSeek Harness package. Bloub was created by MeowSora; the official Web implementation is by Jérémy Perret and MeowSora. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+![Flat, Plush, Holo sticker, and LED matrix Bloub avatars](docs/preview.png)
+
+*Official Bloub artwork by MeowSora and contributors (MIT); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).*
+
+The default look is a purple **Cloud** with the **Holo sticker** finish. The full Web appearance catalog is available: 14 shapes, 11 colors, 4 finishes, and interactive Plush brushing.
+
+> This is an independent third-party plugin, not an official AwAUI, meowsora/bloub, or DeepSeek Harness package. Bloub was created by MeowSora; the official Web implementation is by Jérémy Perret and MeowSora.
 
 ## What changed from the original plugin
 
-- **No pomodoro timer.** The timer controls, storage state, and timer speech are gone. The old timer key is removed during migration.
-- **Official rendering instead of a hand-drawn approximation.** The bundled `@meowsora/bloub-core@3.0.1` WebGL player supplies the real shapes, procedural plush fibers, holographic sticker curl, LED matrix, eye projection, and animation blending. The same engine powers [bloub.meowsora.com](https://bloub.meowsora.com).
-- **Real events drive the state.** No random status animation is scheduled. The Host derives one snapshot from live Agent and Session events and pushes it to the page over a same-origin authenticated event stream.
+- **No pomodoro timer.** Timer controls, persistence, speech, and reset logic are removed. The legacy timer key is cleared during migration.
+- **Official rendering instead of a hand-drawn approximation.** The bundled `@meowsora/bloub-core@3.0.1` player supplies the real shapes, procedural plush fibers, holographic sticker curl, LED matrix, eye projection, and animation blending used by [bloub.meowsora.com](https://bloub.meowsora.com).
+- **Real events drive every work state.** No random status animation is scheduled. The Host derives one snapshot from live Agent and Session events and pushes it to the page.
 - **Streaming text drives `speak`.** Text deltas feed a normalized activity level that drives the official `speak` behavior while an answer is streaming.
-- **More of the official catalog.** The palette exposes all 14 Web-core shapes, 11 colors, and 4 finishes; plush uses the official interactive brushing.
+- **A simpler pet surface.** The standalone top-right palette button is gone: right-click the pet to open its palette. Speech bubbles sit close to the pet's head.
 
 ## How to use
 
 - **Drag** the pet to move it. Position is saved relative to the viewport and survives resizing or fullscreen changes.
 - **Click** the pet to cycle through official gestures (hop, laugh, wink, nod, tilt, glance, peek, startle, stretch) with a speech bubble.
-- **Right-click the pet**, or use the palette button at its top-right, to open the appearance palette.
-- **Keyboard:** focus the pet with `Tab`; `Enter` or `Space` plays the next gesture. `Esc` closes the palette.
+- **Right-click the pet** to open the appearance palette. On a keyboard, focus the pet with `Tab`, then press `Shift+F10` or the `ContextMenu` key; `Esc` closes the palette and returns focus to the pet.
+- **Keyboard gestures:** with the pet focused, `Enter` or `Space` plays the next gesture.
 - **Plush brushing:** with the Plush finish, hold `Alt` (macOS `Option`) and drag across the coat to comb it; press while holding it to leave a dent. A plain drag moves the pet and a plain click plays a gesture, so moving and brushing never fight.
 
 The label below the pet is the Agent status, not a timer. When several Agents are active it shows a count.
@@ -44,48 +52,54 @@ Multiple live Agents are folded into one view: a pending confirmation wins, foll
 
 The Host listens to `agent/status`, `agent/inbox/claimed`, `agent/assistant-stream`, `agent/paused`, `agent/resumed`, `agent/error`, `agent/created`, `agent/disposed`, `session/event`, and `session/disposed`. Durable Session events used are `turn/start`, `turn/end`, `step/start`, `tool/call`, and `tool/result`.
 
-## Data & privacy
+## Install
 
-The Host keeps activity in memory only; reloading or disabling the plugin returns it to idle.
+Requirements: DeepSeek Harness `^0.4.0-rc.1`. WebGL 2 is recommended for the live avatar; a static official fallback remains available and interactive when WebGL is missing.
 
-The SSE stream contains only: state, thinking kind, category and sanitized name of the current tool, sanitized error code and scope, live-agent count, and timing/sequence metadata. It **never sends** prompts, assistant text, tool arguments, tool results, or Session IDs. The endpoint is an exact `/api/awa-bloub-alive/events` route registered through DSH's authenticated `connection.fetch` surface, so only an authenticated owner page can subscribe. No external network request is made by the plugin.
-
-The browser keeps appearance, pet position, and whether the welcome bubble was seen in `localStorage` under `dsh-awa-bloub-alive:v1`. On first run, a previous `dsh-awa-bloub-pet:v1` appearance and position are migrated; the old timer and welcome keys are then removed. Appearance and position never carry Agent activity, which stays in Host memory.
-
-## Install, build, and remove
-
-This local working copy intentionally has **no remote configured yet**. Install the directory through DSH **Plugins → Add plugin** and choose the package directory. After it is published, the CLI form will be:
+From a local checkout, install the package directory through DSH **Plugins → Add plugin**. After the first public release, the equivalent CLI forms are:
 
 ```sh
 dsh plugin --profile <profile> add dsh-awa-bloub-alive
+dsh plugin --profile <profile> add github:xia-shang/dsh-awa-bloub-alive
 ```
 
-The built `client.js` is committed and served by DSH; the Host half has no runtime dependencies. To rebuild or test from source:
+Replace `<profile>` with your DSH profile (`desktop` is typical on Desktop). Disable the plugin row or remove the bundle to remove the pet. On first run, a previous `dsh-awa-bloub-pet:v1` appearance and position are migrated; the old timer and welcome keys are then removed.
+
+## Development
+
+Requires Node.js 22 or newer and npm. The Host half has no runtime dependencies. `client.js` is a generated bundle committed for DSH to serve; edit `src/client.js` or `src/menu-placement.js`, never the bundle.
 
 ```sh
-npm install
+npm ci
 npm run build:client
 npm run check
 npm test
 ```
 
-`npm install` only installs the build-time tools (esbuild and the official core package); they are not loaded from `node_modules` at runtime.
+Build tooling (`esbuild` and `@meowsora/bloub-core`) is a dev dependency, pinned in `package-lock.json`. CI rebuilds the bundle and fails if the committed `client.js` differs, then runs syntax checks, tests, and `npm pack --dry-run`. Releases are published with npm provenance; see [CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md).
 
-If WebGL 2 is unavailable, the official fallback artwork is shown through the DOM and the status chip continues to report Agent activity. If a finish fails to load, the official player falls back to Flat and the plugin logs one diagnostic.
+## Data & privacy
+
+Activity is kept in Host memory only. The SSE stream contains only state, thinking kind, category and sanitized name of the current tool, sanitized error code and scope, live-agent count, and timing/sequence metadata. It **never sends** prompts, assistant text, tool arguments, tool results, or Session IDs. The endpoint `/api/awa-bloub-alive/events` is an exact route registered through DSH's authenticated `connection.fetch` surface, so only an authenticated owner page can subscribe. The plugin makes no external network requests.
+
+The browser stores appearance, pet position, and whether the welcome bubble was seen in `localStorage` under `dsh-awa-bloub-alive:v1`. On first run, the previous plugin's `dsh-awa-bloub-pet:v1` appearance and position are migrated; its timer and welcome keys are removed. Appearance and position never carry Agent activity.
 
 ## Implementation notes
 
-- `index.js` is the Host plugin: it folds events with a pure activity tracker, closes all timers on disposal, and registers one authenticated event-stream route through `connection.fetch.register`.
-- `src/client.js` is the Web Client source. `scripts/build-client.mjs` bundles the official `@meowsora/bloub-core` core and appends the DSH `window.__ModuleLoader__` factory envelope. React comes from the DSH shared module table, not from a duplicate installation.
-- The pet lives in the `shell.overlay` slot. The overlay is click-through except for the avatar canvas, palette button, and palette. Styling uses DSH theme tokens; the avatar artwork uses its own official palette.
-- The Web core exposes 14 shapes, 11 colors, 4 finishes, 6 continuous states, 9 expressions, and 10 actions. See the official docs for the Web catalog and the [AwA.Bloub documentation](https://awaui.com/zh-CN/docs/bloub) for the C#/NetWasm port. AwA.Bloub is the source of the original plugin's design parameters; this fork renders through the official Web implementation.
+- `index.js` is the Host plugin: a pure activity tracker folds events, closes timers and streams on disposal, and registers one authenticated SSE route through `connection.fetch.register`.
+- `src/client.js` is the Web Client source. `scripts/build-client.mjs` bundles the official core and wraps it in the DSH `window.__ModuleLoader__` factory envelope. React comes from the DSH shared module table, not from a duplicate installation.
+- The pet lives in the `shell.overlay` slot. The overlay is click-through except for the avatar and the palette; the avatar is also the drag surface. Styling uses DSH theme tokens; the artwork uses its own official palette.
+- If WebGL 2 is unavailable or loses its context, the official fallback artwork becomes the interactive pet surface (drag, click, keyboard, and palette still work). If a finish fails to load, the official player falls back to Flat and the plugin logs one diagnostic.
+- The Web core exposes 14 shapes, 11 colors, 4 finishes, 6 continuous states, 9 expressions, and 10 actions. The C#/NetWasm [AwA.Bloub](https://github.com/AwAUI/AwA.Bloub) implementation was used as a visual and behavioral reference; this plugin renders through the official Web implementation, so a few preset names can differ between the two catalogs.
 
 ## References
 
-- [Bloub official repository](https://github.com/meowsora/bloub) · [Web playground](https://bloub.meowsora.com) · [Web docs](https://bloub.meowsora.com/docs/)
-- [AwA.Bloub repository](https://github.com/AwAUI/AwA.Bloub) · [AwAUI online playground (NetWasm)](https://awaui.com/bloub) · [AwA.Bloub docs](https://awaui.com/zh-CN/docs/bloub)
+- [Bloub official repository](https://github.com/meowsora/bloub) · [Web playground](https://bloub.meowsora.com) · [Web documentation](https://bloub.meowsora.com/docs/)
+- [AwA.Bloub repository](https://github.com/AwAUI/AwA.Bloub) · [AwAUI online playground (NetWasm)](https://awaui.com/bloub) · [AwA.Bloub documentation](https://awaui.com/zh-CN/docs/bloub)
 - [Original DeepSeek Harness plugin](https://github.com/xia-shang/dsh-awa-bloub-pet)
 
-## License
+## Contributing, security, and license
 
-MIT for this fork's own code. The bundled official core, fallback assets, and adapted material are covered by the notices in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), with full license texts under `licenses/`.
+Contributions are welcome; read [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Report security problems privately as described in [SECURITY.md](SECURITY.md).
+
+This fork's own code is MIT-licensed. The bundled official core, fallback and preview artwork, and adapted material are covered by [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the full license texts under `licenses/`.

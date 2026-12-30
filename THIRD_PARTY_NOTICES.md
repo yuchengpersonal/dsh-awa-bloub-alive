@@ -20,9 +20,10 @@ renderer used by this plugin.
 - Copyright: Copyright (c) 2026 Jérémy Perret; Copyright (c) 2026 MeowSora
 - License: MIT. The full text is in [`licenses/meowsora-bloub.LICENSE`](licenses/meowsora-bloub.LICENSE).
 
-The two fallback images copied into `src/assets/` and used as the plugin icon are
-the official `site/public/bloub-light.png` and `site/public/bloub-dark.png` assets
-from the same repository. They are distributed under the same MIT license.
+The two fallback images copied into `src/assets/`, the plugin icon, and the README
+banner in `docs/preview.png` are official assets from the same repository
+(`site/public/bloub-light.png`, `site/public/bloub-dark.png`, and
+`.github/bloub.png`). They are distributed under the same MIT license.
 
 The official player keeps its own renderer, pointer-tracking, and scheduler code.
 This plugin adds the DSH overlay shell, appearance persistence, state mapping, and

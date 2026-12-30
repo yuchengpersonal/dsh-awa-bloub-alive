@@ -48,6 +48,7 @@ const MIN_TOP = 92;
 const MENU_WIDTH = 276;
 const MENU_HEIGHT_ESTIMATE = 540;
 const BUBBLE_MAX_WIDTH = 236;
+const BUBBLE_TOP_OFFSET = 28;
 const WELCOME_MS = 6500;
 const GESTURE_BUBBLE_MS = 2500;
 const STATUS_BUBBLE_MS = 3000;
@@ -99,9 +100,8 @@ const TOOL_GESTURES = {
 // ---------------------------------------------------------------------------
 
 const ZH = {
-  'aria.pet': 'Bloub 桌宠。拖动可以移动，点击会做动作；它的神态跟随 Agent 的真实工作状态变化。',
+  'aria.pet': 'Bloub 桌宠。拖动可以移动，点击会做动作，右键打开小衣橱；它的神态跟随 Agent 的真实工作状态变化。',
   'aria.status': 'Bloub 状态',
-  'aria.tools': '打开 Bloub 小衣橱',
   'aria.close': '关闭 Bloub 小衣橱',
   'menu.title': 'Bloub 小衣橱',
   'section.shape': '造型',
@@ -157,7 +157,7 @@ const ZH = {
   'status.tool.media': '处理图像',
   'status.tool.agent': '协作中',
   'status.tool.other': '使用工具',
-  'speech.welcome': '嗨，我是 Bloub！我会跟着 Agent 的真实工作状态呼吸、思考、忙碌和庆祝。点我互动，右上角的小衣橱还能换造型。',
+  'speech.welcome': '嗨，我是 Bloub！我会跟着 Agent 的真实工作状态呼吸、思考、忙碌和庆祝。点我互动，右键我可以换造型。',
   'speech.hop': '蹦一下，精神满满！',
   'speech.laugh': '哈哈，真开心！',
   'speech.wink': '收到你的信号啦。',
@@ -175,9 +175,8 @@ const ZH = {
 };
 
 const EN = {
-  'aria.pet': 'Bloub pet. Drag to move, click for a gesture, and watch its expression follow real Agent activity.',
+  'aria.pet': 'Bloub pet. Drag to move, click for a gesture, or right-click to open the palette; watch its expression follow real Agent activity.',
   'aria.status': 'Bloub status',
-  'aria.tools': 'Open Bloub palette',
   'aria.close': 'Close Bloub palette',
   'menu.title': 'Bloub palette',
   'section.shape': 'Shape',
@@ -233,7 +232,7 @@ const EN = {
   'status.tool.media': 'Working with media',
   'status.tool.agent': 'Coordinating',
   'status.tool.other': 'Using a tool',
-  'speech.welcome': "Hi, I'm Bloub! I breathe, think, busy myself, and celebrate along with real Agent activity. Click me to play, or use the palette at my top-right to change my look.",
+  'speech.welcome': "Hi, I'm Bloub! I breathe, think, busy myself, and celebrate along with real Agent activity. Click me to play, or right-click me to change my look.",
   'speech.hop': 'Boing! Feeling bouncy.',
   'speech.laugh': 'Hee hee, that feels good!',
   'speech.wink': 'Signal received.',
@@ -660,66 +659,6 @@ const CSS = `
     outline: 2px solid var(--dsw-alias-brand-primary);
     outline-offset: 3px;
   }
-  .awa-bloub-tools {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 28px;
-    height: 28px;
-    display: grid;
-    place-items: center;
-    padding: 0;
-    border-radius: 999px;
-    border: 1px solid var(--dsw-alias-border-l1);
-    background: var(--dsw-alias-bg-layer-2);
-    color: var(--dsw-alias-label-secondary);
-    pointer-events: auto;
-    cursor: pointer;
-    opacity: 0.9;
-    transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease;
-  }
-  .awa-bloub-tools:hover,
-  .awa-bloub-tools:focus-visible {
-    opacity: 1;
-    background: var(--dsw-alias-bg-overlay);
-    color: var(--dsw-alias-label-primary);
-  }
-  .awa-bloub-tools:focus-visible {
-    outline: 2px solid var(--dsw-alias-brand-primary);
-    outline-offset: 2px;
-  }
-  .awa-bloub-tools svg { display: block; width: 15px; height: 15px; }
-  .awa-bloub-tools::before {
-    content: attr(data-label);
-    position: absolute;
-    top: 100%;
-    right: 0;
-    margin-top: 6px;
-    padding: 4px 8px;
-    border-radius: 8px;
-    border: 1px solid var(--dsw-alias-border-l1);
-    background: var(--dsw-alias-bg-layer-2);
-    color: var(--dsw-alias-label-primary);
-    font-size: 11px;
-    line-height: 1.2;
-    white-space: nowrap;
-    opacity: 0;
-    transform: translateY(-2px);
-    pointer-events: none;
-    transition: opacity 0.12s ease, transform 0.12s ease;
-    z-index: 3;
-  }
-  .awa-bloub-tools:hover::before,
-  .awa-bloub-tools:focus-visible::before {
-    opacity: 1;
-    transform: none;
-  }
-  .awa-bloub-tools::after {
-    content: "";
-    position: absolute;
-    inset: -6px;
-  }
-
   .awa-bloub-status {
     position: absolute;
     left: 50%;
@@ -964,34 +903,9 @@ const CSS = `
   }
   @media (prefers-reduced-motion: reduce) {
     .awa-bloub-bubble { animation: none; }
-    .awa-bloub-tools { transition: none; }
-    .awa-bloub-tools::before { transition: none; }
     .awa-bloub-status-dot { animation: none !important; }
   }
 `;
-
-function PaletteIcon() {
-  return h(
-    'svg',
-    {
-      viewBox: '0 0 24 24',
-      fill: 'none',
-      stroke: 'currentColor',
-      strokeWidth: 1.8,
-      strokeLinecap: 'round',
-      strokeLinejoin: 'round',
-      'aria-hidden': true,
-      focusable: false,
-    },
-    h('path', {
-      d: 'M12 3a9 9 0 1 0 0 18h1.4a2.1 2.1 0 0 0 1.5-3.6 2.1 2.1 0 0 1 1.5-3.6H18a3 3 0 0 0 3-3c0-4.4-4-8.1-9-8.1Z',
-    }),
-    h('circle', { cx: 8, cy: 10, r: 1.05, fill: 'currentColor', stroke: 'none' }),
-    h('circle', { cx: 12, cy: 7.5, r: 1.05, fill: 'currentColor', stroke: 'none' }),
-    h('circle', { cx: 16, cy: 10, r: 1.05, fill: 'currentColor', stroke: 'none' }),
-    h('circle', { cx: 7.5, cy: 14.5, r: 1.05, fill: 'currentColor', stroke: 'none' }),
-  );
-}
 
 function CloseIcon() {
   return h(
@@ -1033,8 +947,8 @@ function BloubPet({ t, theme }) {
   const [position, setPosition] = useState(initialPositionRef.current.value);
 
   const canvasRef = useRef(null);
+  const fallbackRef = useRef(null);
   const rootRef = useRef(null);
-  const toolsRef = useRef(null);
   const menuRef = useRef(null);
   const playerRef = useRef(null);
   const posRef = useRef(position);
@@ -1286,18 +1200,19 @@ function BloubPet({ t, theme }) {
     setMenu(menuPlacement(posRef.current, width, MENU_HEIGHT_ESTIMATE));
   }
 
-  function closeMenu(restoreFocus) {
-    setMenu(null);
-    if (restoreFocus) {
-      requestAnimationFrame(() => {
-        if (toolsRef.current) toolsRef.current.focus({ preventScroll: true });
-      });
+  function focusPet() {
+    const target = fallbackUnavailable ? fallbackRef.current : canvasRef.current;
+    if (!target) return;
+    try {
+      target.focus({ preventScroll: true });
+    } catch {
+      // Older engines may not accept focus options.
     }
   }
 
-  function toggleMenu() {
-    if (menu) closeMenu(false);
-    else openMenu();
+  function closeMenu(restoreFocus) {
+    setMenu(null);
+    if (restoreFocus) requestAnimationFrame(focusPet);
   }
 
   function chooseShape(shape) {
@@ -1426,6 +1341,11 @@ function BloubPet({ t, theme }) {
   }
 
   function onKeyDown(event) {
+    if (event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')) {
+      event.preventDefault();
+      openMenu();
+      return;
+    }
     if (event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar') {
       if (event.repeat) return;
       event.preventDefault();
@@ -1581,6 +1501,9 @@ function BloubPet({ t, theme }) {
     role: 'button',
     tabIndex: 0,
     'aria-label': petLabel,
+    'aria-haspopup': 'dialog',
+    'aria-expanded': menu !== null,
+    'aria-controls': menu ? 'awa-bloub-palette' : undefined,
     onPointerDown,
     onPointerMove,
     onPointerUp,
@@ -1602,6 +1525,7 @@ function BloubPet({ t, theme }) {
         style: { left: position.x, top: position.y },
       },
       h('img', {
+        ref: fallbackRef,
         className: `awa-bloub-fallback${fallbackUnavailable ? ' is-interactive' : ''}${dragging ? ' is-dragging' : ''}`,
         src: themeValue === 'dark' ? fallbackDark : fallbackLight,
         alt: '',
@@ -1616,32 +1540,13 @@ function BloubPet({ t, theme }) {
         ...petInteraction,
         style: fallbackUnavailable ? { visibility: 'hidden' } : undefined,
       }),
-      h(
-        'button',
-        {
-          type: 'button',
-          className: 'awa-bloub-tools',
-          ref: toolsRef,
-          'aria-label': t('aria.tools'),
-          'aria-haspopup': 'dialog',
-          'aria-expanded': menu !== null,
-          'aria-controls': menu ? 'awa-bloub-palette' : undefined,
-          'data-label': t('menu.title'),
-          title: t('aria.tools'),
-          onClick: (event) => {
-            event.stopPropagation();
-            toggleMenu();
-          },
-        },
-        h(PaletteIcon),
-      ),
       bubble
         ? h(
             'div',
             {
               className: 'awa-bloub-bubble',
               'aria-hidden': true,
-              style: { left: bubbleLeft, top: position.y - 6, maxWidth: bubbleWidth },
+              style: { left: bubbleLeft, top: position.y + BUBBLE_TOP_OFFSET, maxWidth: bubbleWidth },
             },
             t(bubble.key),
           )

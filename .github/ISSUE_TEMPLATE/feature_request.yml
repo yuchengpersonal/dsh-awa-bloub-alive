@@ -1,0 +1,33 @@
+name: Feature request
+description: Suggest a new state mapping, appearance option, or other improvement.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bloub Alive focuses on real Agent activity and the official Bloub Web runtime. Please explain which user problem your idea solves.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope checks
+      options:
+        - label: This idea can be implemented without sending prompts, answers, tool content, or session IDs to the browser.
+        - label: This idea does not require random status animations or a pomodoro timer.

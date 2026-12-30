@@ -2,26 +2,34 @@
 
 # Bloub Alive 动态桌宠
 
+[![CI](https://github.com/xia-shang/dsh-awa-bloub-alive/actions/workflows/ci.yml/badge.svg)](https://github.com/xia-shang/dsh-awa-bloub-alive/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/dsh-awa-bloub-alive.svg)](https://www.npmjs.com/package/dsh-awa-bloub-alive)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 一只住在 DeepSeek Harness（DSH）界面里的 Bloub 桌宠。它的神态和动作由 **真实的 Agent 事件**驱动，并由 **Bloub 官方 WebGL 2 播放器**渲染：待机时呼吸，接到任务时凑近倾听，思考时抬头，回答流式输出时跟着节奏起伏，调用工具时认真扫读，需要确认时停下来等你，完成或出错时做出对应反应。
 
-默认形象是紫色**云朵**，搭配**全息贴纸**材质。外观使用官方 Web 内核的完整目录：14 种造型、11 种配色、4 种材质，并支持毛绒材质的官方梳毛互动。
+![Flat、Plush、全息贴纸与 LED 点阵四种 Bloub 形象](docs/preview.png)
 
-> 这是一个独立的第三方 DSH 插件，不是 AwAUI、meowsora/bloub 或 DeepSeek Harness 的官方包。Bloub 原始设计来自 MeowSora；官方 Web 实现由 Jérémy Perret 与 MeowSora 维护。详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+*Bloub 官方形象素材，作者 MeowSora 与贡献者（MIT）；详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。*
+
+默认形象是紫色**云朵**，搭配**全息贴纸**材质。完整 Web 外观目录可用：14 种造型、11 种配色、4 种材质，以及毛绒材质的互动梳毛。
+
+> 这是一个独立的第三方插件，不是 AwAUI、meowsora/bloub 或 DeepSeek Harness 的官方包。Bloub 原始设计来自 MeowSora；官方 Web 实现由 Jérémy Perret 与 MeowSora 维护。
 
 ## 相比原插件的变化
 
-- **彻底移除番茄钟**：计时控件、计时状态、计时气泡全部删除；迁移时清掉旧的计时存储键。
-- **改用官方渲染，不再手绘近似效果**：运行时打包了 `@meowsora/bloub-core@3.0.1` 的 WebGL 播放器，使用官方轮廓、程序化毛绒纤维、全息贴纸卷边、LED 点阵、眼部投影和动画混合。它就是 [bloub.meowsora.com](https://bloub.meowsora.com) 所使用的官方 Web 引擎。
-- **真实事件驱动**：不再为工作状态随机挑选动作。Host 从实时 Agent / Session 事件折叠出一份快照，再通过同源且已鉴权的事件流推给页面。
-- **流式文字驱动 `speak`**：回答的 `text-delta` 输入会折算成一个节奏级别，直接驱动官方 `speak` 状态在流式输出时起伏。
-- **更完整的外观目录**：提供官方 Web 内核的全部 14 种造型、11 种配色、4 种材质；毛绒材质支持官方梳毛互动。
+- **彻底移除番茄钟**：计时控件、持久化、气泡与重置逻辑全部删除；迁移时清掉旧的计时存储键。
+- **改用官方渲染，不再手绘近似效果**：运行时打包了 `@meowsora/bloub-core@3.0.1` 播放器，使用官方轮廓、程序化毛绒纤维、全息贴纸卷边、LED 点阵、眼部投影与动画混合，与 [bloub.meowsora.com](https://bloub.meowsora.com) 同款。
+- **真实事件驱动**：不再为工作状态随机挑选动作。Host 从实时 Agent / Session 事件折叠出一份快照，再推送到页面。
+- **流式文字驱动 `speak`**：回答的 `text-delta` 输入会折算成一个节奏级别，直接驱动官方 `speak` 状态。
+- **更干净的交互面**：右上角独立的调色盘按钮已移除，改为**右键桌宠**打开外观面板；对话气泡贴近宠物头部。
 
 ## 怎么玩
 
 - **拖动**：按住桌宠拖到界面内任意位置；位置按视口相对比例保存，窗口缩放或切换全屏后仍保持相对位置。
 - **点击**：依次轮换官方动作（蹦跳、大笑、眨眼、点头、歪头、瞥一眼、偷看、惊讶、伸懒腰），并显示对话气泡。
-- **右键桌宠**，或点右上角的小衣橱按钮，打开外观面板。
-- **键盘**：`Tab` 聚焦桌宠后，`Enter` 或空格播放下一个动作；`Esc` 关闭外观面板。
+- **右键桌宠**打开外观面板。键盘可先 `Tab` 聚焦桌宠，再按 `Shift+F10` 或 `ContextMenu` 键；`Esc` 关闭面板并把焦点还给桌宠。
+- **键盘动作**：桌宠获得焦点时，`Enter` 或空格播放下一个动作。
 - **毛绒梳毛**：切到毛绒后，按住 `Alt`（macOS 为 `Option`）在表面拖动可以梳毛，按住可以压出凹陷。普通拖动移动桌宠，普通点击播放下一个动作，两者不会互相打架。
 
 桌宠下方的胶囊是 **Agent 状态**，不是计时器；有多个 Agent 同时工作时会显示数量。
@@ -44,41 +52,45 @@
 
 Host 监听 `agent/status`、`agent/inbox/claimed`、`agent/assistant-stream`、`agent/paused`、`agent/resumed`、`agent/error`、`agent/created`、`agent/disposed`、`session/event`、`session/disposed`。使用的持久 Session 事件包括 `turn/start`、`turn/end`、`step/start`、`tool/call`、`tool/result`。
 
-## 数据与隐私
+## 安装
 
-Host 只在内存中保留活动状态；重新加载或停用插件后回到待机。
+需要 DeepSeek Harness `^0.4.0-rc.1`。体验官方动态形象需要 WebGL 2；WebGL 不可用时仍会显示可交互的官方静态备用图。
 
-SSE 事件流只包含：状态、思考的子类型、当前工具的安全名称和分类、已清洗的错误码与错误范围、活跃 Agent 数量，以及时序/序号字段。它**不会发送**提示词、回答文本、工具参数、工具结果或 Session ID。事件端点 `/api/awa-bloub-alive/events` 通过 DSH 已鉴权的 `connection.fetch` 注册为精确路由，只有已登录的所有者页面可以订阅。插件不发起任何外部网络请求。
-
-浏览器只在 `localStorage` 的 `dsh-awa-bloub-alive:v1` 命名空间保存外观、位置和是否看过欢迎气泡。首次运行时，会把旧插件 `dsh-awa-bloub-pet:v1` 的外观与位置迁移过来，然后删除旧计时键和旧欢迎键。外观和位置不携带 Agent 活动状态；活动状态只保留在 Host 内存中。
-
-## 安装、构建与移除
-
-当前本地工作副本**尚未配置远程仓库**。请在 DSH 的 **插件（Plugins）→ 添加插件（Add plugin）** 中选择本地包目录安装。发布到 npm 后，可使用：
+从本地检出安装：在 DSH 的 **插件（Plugins）→ 添加插件（Add plugin）** 中选择本包目录。首次公开发布后，等价的 CLI 用法是：
 
 ```sh
 dsh plugin --profile <profile> add dsh-awa-bloub-alive
+dsh plugin --profile <profile> add github:xia-shang/dsh-awa-bloub-alive
 ```
 
-仓库已提交构建好的 `client.js`，供 DSH 直接标识并加载；Host 半没有运行时依赖。从源码重新构建或测试：
+把 `<profile>` 换成你的 DSH profile（桌面端通常是 `desktop`）。停用插件行或移除 bundle 即可删除桌宠。首次运行时，会把旧插件 `dsh-awa-bloub-pet:v1` 的外观与位置迁移过来，然后删除旧计时键和旧欢迎键。
+
+## 开发
+
+需要 Node.js 22 或更新版本和 npm。Host 半没有运行时依赖。`client.js` 是供 DSH 加载的生成产物，已提交到仓库；请修改 `src/client.js` 或 `src/menu-placement.js`，不要手改 `client.js`。
 
 ```sh
-npm install
+npm ci
 npm run build:client
 npm run check
 npm test
 ```
 
-`npm install` 只安装构建期工具（esbuild 与官方内核包）；它们不会在运行时从 `node_modules` 加载。
+构建工具（`esbuild` 与 `@meowsora/bloub-core`）是锁定在 `package-lock.json` 中的开发依赖。CI 会重新构建，如果提交的 `client.js` 与构建结果不同则失败，然后执行语法检查、测试和 `npm pack --dry-run`。发布通过 npm provenance 完成；细节见 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [CHANGELOG.md](CHANGELOG.md)。
 
-如果 WebGL 2 不可用，会通过 DOM 显示官方备用图，状态胶囊仍继续汇报 Agent 活动；如果某个材质加载失败，官方播放器会自动回退到 Flat，插件只打印一次诊断日志。
+## 数据与隐私
+
+活动状态只保留在 Host 内存中。SSE 事件流只包含：状态、思考子类型、当前工具的安全名称与分类、已清洗的错误码与范围、活跃 Agent 数量，以及时序/序号字段。它**不会发送**提示词、回答文本、工具参数、工具结果或 Session ID。事件端点 `/api/awa-bloub-alive/events` 通过 DSH 已鉴权的 `connection.fetch` 注册为精确路由，只有已登录的所有者页面可以订阅。插件不发起任何外部网络请求。
+
+浏览器只在 `localStorage` 的 `dsh-awa-bloub-alive:v1` 命名空间保存外观、位置和是否看过欢迎气泡。首次运行时，会把旧插件 `dsh-awa-bloub-pet:v1` 的外观与位置迁移过来，然后删除旧计时键和旧欢迎键。外观和位置不携带 Agent 活动状态。
 
 ## 实现说明
 
-- `index.js` 是 Host 插件：使用纯活动追踪器折叠事件、在卸载时清理全部计时器，并通过 `connection.fetch.register` 注册一个已鉴权的 SSE 路由。
-- `src/client.js` 是 Web Client 源码。`scripts/build-client.mjs` 打包官方 `@meowsora/bloub-core` 内核，并在外层包上 DSH 的 `window.__ModuleLoader__` 工厂封装。React 来自 DSH 共享模块表，不重复安装。
-- 桌宠位于 `shell.overlay` 槽位。除宠物画布、小衣橱按钮和小衣橱面板外，悬浮层全部点击穿透。界面样式只使用 DSH 主题 token；宠物画面使用官方自己的配色。
-- 官方 Web 内核提供 14 种造型、11 种配色、4 种材质、6 种持续状态、9 种表情和 10 种动作。Web 目录见官方文档；C#/NetWasm 移植版的文档见 [AwA.Bloub 文档](https://awaui.com/zh-CN/docs/bloub)。旧 DSH 插件的设计参数来自 AwA.Bloub；本仓库改用官方 Web 实现进行渲染。
+- `index.js` 是 Host 插件：使用纯活动追踪器折叠事件，在卸载时关闭计时器与事件流，并通过 `connection.fetch.register` 注册一个已鉴权的 SSE 路由。
+- `src/client.js` 是 Web Client 源码。`scripts/build-client.mjs` 打包官方内核，并在外层包上 DSH 的 `window.__ModuleLoader__` 工厂封装。React 来自 DSH 共享模块表，不重复安装。
+- 桌宠位于 `shell.overlay` 槽位。除宠物与小衣橱面板外悬浮层点击穿透；宠物本身同时是拖动表面。界面样式只使用 DSH 主题 token；宠物画面使用官方自己的配色。
+- 如果 WebGL 2 不可用或上下文丢失，官方备用图会接管可交互表面（拖动、点击、键盘和右键菜单都保留）。如果某个材质加载失败，官方播放器会自动回退到 Flat，插件只打印一次诊断日志。
+- 官方 Web 内核提供 14 种造型、11 种配色、4 种材质、6 种持续状态、9 种表情和 10 种动作。C#/NetWasm 的 [AwA.Bloub](https://github.com/AwAUI/AwA.Bloub) 实现作为视觉与行为参考；本插件使用官方 Web 实现渲染，两个目录中少量预设名称可能不同。
 
 ## 参考资料
 
@@ -86,6 +98,8 @@ npm test
 - [AwA.Bloub 仓库](https://github.com/AwAUI/AwA.Bloub) · [AwAUI 在线体验（NetWasm）](https://awaui.com/bloub) · [AwA.Bloub 官方文档](https://awaui.com/zh-CN/docs/bloub)
 - [原 DeepSeek Harness 插件](https://github.com/xia-shang/dsh-awa-bloub-pet)
 
-## 许可
+## 参与贡献、安全与许可
 
-本仓库自有代码采用 MIT License。打包的官方内核、备用图片与改编素材的署名见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)，完整许可证文本位于 `licenses/`。
+欢迎参与贡献；请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。安全问题请按 [SECURITY.md](SECURITY.md) 私下报告。
+
+本仓库自有代码采用 MIT License。打包的官方内核、备用图与预览素材及改编素材的署名见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)，完整许可证文本位于 `licenses/`。
