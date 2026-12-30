@@ -56,14 +56,19 @@ Host 监听 `agent/status`、`agent/inbox/claimed`、`agent/assistant-stream`、
 
 需要 DeepSeek Harness `^0.4.0-rc.1`。体验官方动态形象需要 WebGL 2；WebGL 不可用时仍会显示可交互的官方静态备用图。
 
-从本地检出安装：在 DSH 的 **插件（Plugins）→ 添加插件（Add plugin）** 中选择本包目录。首次公开发布后，等价的 CLI 用法是：
+从 npm 安装：
 
 ```sh
 dsh plugin --profile <profile> add dsh-awa-bloub-alive
+```
+
+或直接从 GitHub 安装：
+
+```sh
 dsh plugin --profile <profile> add github:yuchengpersonal/dsh-awa-bloub-alive
 ```
 
-把 `<profile>` 换成你的 DSH profile（桌面端通常是 `desktop`）。停用插件行或移除 bundle 即可删除桌宠。首次运行时，会把旧插件 `dsh-awa-bloub-pet:v1` 的外观与位置迁移过来，然后删除旧计时键和旧欢迎键。
+也可以在 DSH 的 **插件（Plugins）→ 添加插件（Add plugin）** 中选择本地包目录安装。把 `<profile>` 换成你的 DSH profile（桌面端通常是 `desktop`）。停用插件行或移除 bundle 即可删除桌宠。首次运行时，会把旧插件 `dsh-awa-bloub-pet:v1` 的外观与位置迁移过来，然后删除旧计时键和旧欢迎键。
 
 ## 开发
 
@@ -76,7 +81,7 @@ npm run check
 npm test
 ```
 
-构建工具（`esbuild` 与 `@meowsora/bloub-core`）是锁定在 `package-lock.json` 中的开发依赖。CI 会重新构建，如果提交的 `client.js` 与构建结果不同则失败，然后执行语法检查、测试和 `npm pack --dry-run`。发布通过 npm provenance 完成；细节见 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [CHANGELOG.md](CHANGELOG.md)。
+构建工具（`esbuild` 与 `@meowsora/bloub-core`）是锁定在 `package-lock.json` 中的开发依赖。CI 会重新构建，如果提交的 `client.js` 与构建结果不同则失败，然后执行语法检查、测试和 `npm pack --dry-run`。首个版本从干净本地检出发布；后续版本通过 GitHub Actions 工作流并附带 npm provenance 发布。细节见 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 数据与隐私
 

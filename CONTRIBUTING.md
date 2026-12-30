@@ -106,13 +106,25 @@ must have its attribution added to `THIRD_PARTY_NOTICES.md` and `licenses/`.
    READMEs and `THIRD_PARTY_NOTICES.md`.
 2. Run the CI checks from a clean `npm ci` install and confirm the committed
    `client.js` matches a fresh `npm run build:client`.
-3. Create and push a version tag (for example `v0.2.0`), then publish a GitHub
-   release. The `Publish to npm` workflow checks the package and runs
-   `npm publish --provenance --access public` with the `NPM_TOKEN` repository
-   token in the `npm` GitHub environment. Supply a granular npm automation token
-   in that environment; do not commit tokens to the repository.
-4. Alternatively publish from a trusted maintainer machine with `npm publish`;
-   `prepublishOnly` rebuilds the Client bundle and reruns checks and tests.
+3. **First release:** npm can configure OIDC trusted publishing only after the
+   package exists. Bootstrap it from a clean checkout with an owner login:
+
+   ```sh
+   npm login
+   npm ci
+   npm run check
+   npm test
+   npm publish --access public
+   ```
+
+   `prepublishOnly` also rebuilds the Client bundle and reruns checks and tests.
+   Local bootstrap publishes do not carry CI provenance.
+4. **Later releases:** store a granular npm automation token as `NPM_TOKEN` in
+   the `npm` GitHub environment, then create a GitHub release for the new version.
+   The `Publish to npm` workflow skips a version already on npm and otherwise
+   runs `npm publish --provenance --access public` from GitHub Actions. Protect
+   the `npm` environment with required reviewers if you want a manual publish
+   gate. Do not commit tokens to the repository.
 
 ## Conduct and security
 

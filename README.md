@@ -56,14 +56,19 @@ The Host listens to `agent/status`, `agent/inbox/claimed`, `agent/assistant-stre
 
 Requirements: DeepSeek Harness `^0.4.0-rc.1`. WebGL 2 is recommended for the live avatar; a static official fallback remains available and interactive when WebGL is missing.
 
-From a local checkout, install the package directory through DSH **Plugins → Add plugin**. After the first public release, the equivalent CLI forms are:
+From npm:
 
 ```sh
 dsh plugin --profile <profile> add dsh-awa-bloub-alive
+```
+
+Or install directly from GitHub:
+
+```sh
 dsh plugin --profile <profile> add github:yuchengpersonal/dsh-awa-bloub-alive
 ```
 
-Replace `<profile>` with your DSH profile (`desktop` is typical on Desktop). Disable the plugin row or remove the bundle to remove the pet. On first run, a previous `dsh-awa-bloub-pet:v1` appearance and position are migrated; the old timer and welcome keys are then removed.
+You can also install a local checkout through DSH **Plugins → Add plugin**. Replace `<profile>` with your DSH profile (`desktop` is typical on Desktop). Disable the plugin row or remove the bundle to remove the pet. On first run, a previous `dsh-awa-bloub-pet:v1` appearance and position are migrated; the old timer and welcome keys are then removed.
 
 ## Development
 
@@ -76,7 +81,7 @@ npm run check
 npm test
 ```
 
-Build tooling (`esbuild` and `@meowsora/bloub-core`) is a dev dependency, pinned in `package-lock.json`. CI rebuilds the bundle and fails if the committed `client.js` differs, then runs syntax checks, tests, and `npm pack --dry-run`. Releases are published with npm provenance; see [CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md).
+Build tooling (`esbuild` and `@meowsora/bloub-core`) is a dev dependency, pinned in `package-lock.json`. CI rebuilds the bundle and fails if the committed `client.js` differs, then runs syntax checks, tests, and `npm pack --dry-run`. The first release is published from a clean local checkout; later releases use the GitHub Actions workflow with npm provenance. See [CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md).
 
 ## Data & privacy
 
