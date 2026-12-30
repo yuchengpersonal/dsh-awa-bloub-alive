@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Bloub live desktop pet",
-    "description": "A Bloub desktop pet rendered by the official Bloub WebGL player and driven by real Agent events: listening, thinking, writing, using tools, waiting for confirmation, finishing, and errors each have their own animation. Includes the official shapes, finishes, and colors, with interactive plush brushing. No pomodoro timer; activity state is never written to browser storage."
+    "description": "A Bloub desktop pet rendered by the official Bloub WebGL 2 player, with animation driven by real Agent and Session events. Left-click the pet to interact, drag it to move, and right-click to open the Bloub palette; from a focused pet, use Shift+F10 or the ContextMenu key, and Esc to close the palette. It includes 14 shapes, 11 colors, and 4 finishes; the first Auto color swatch in the Color row restores and then follows the selected shape's default, and Plush brushing uses Alt/Option-drag. There is no pomodoro timer, no external network requests, and no added model requests. Disabling the plugin removes the pet and stops its event stream; activity state stays in Host memory only and is never written to browser storage."
   }
 }

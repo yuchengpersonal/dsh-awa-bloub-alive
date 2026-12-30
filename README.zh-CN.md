@@ -28,7 +28,8 @@
 
 - **拖动**：按住桌宠拖到界面内任意位置；位置按视口相对比例保存，窗口缩放或切换全屏后仍保持相对位置。
 - **点击**：依次轮换官方动作（蹦跳、大笑、眨眼、点头、歪头、瞥一眼、偷看、惊讶、伸懒腰），并显示对话气泡。
-- **右键桌宠**打开外观面板。键盘可先 `Tab` 聚焦桌宠，再按 `Shift+F10` 或 `ContextMenu` 键；`Esc` 关闭面板并把焦点还给桌宠。
+- **右键桌宠**打开 Bloub 小衣橱。键盘可先 `Tab` 聚焦桌宠，再按 `Shift+F10` 或 `ContextMenu` 键；`Esc` 关闭面板并把焦点还给桌宠。
+- **自动配色**：在**配色**区点选色球会进入手动配色，并在切换造型时保留这个颜色。点配色区第一个“自动配色”彩色小方块可清除手动选择、立即恢复当前造型的默认颜色，之后切换造型也会继续跟随各自默认色。
 - **键盘动作**：桌宠获得焦点时，`Enter` 或空格播放下一个动作。
 - **毛绒梳毛**：切到毛绒后，按住 `Alt`（macOS 为 `Option`）在表面拖动可以梳毛，按住可以压出凹陷。普通拖动移动桌宠，普通点击播放下一个动作，两者不会互相打架。
 
@@ -62,7 +63,7 @@ Host 监听 `agent/status`、`agent/inbox/claimed`、`agent/assistant-stream`、
 dsh plugin --profile <profile> add dsh-awa-bloub-alive
 ```
 
-已发布包页面：[npmjs.com/package/dsh-awa-bloub-alive](https://www.npmjs.com/package/dsh-awa-bloub-alive)（`0.2.1`）。
+已发布包页面：[npmjs.com/package/dsh-awa-bloub-alive](https://www.npmjs.com/package/dsh-awa-bloub-alive)（`0.2.2`）。
 
 或直接从 GitHub 安装：
 

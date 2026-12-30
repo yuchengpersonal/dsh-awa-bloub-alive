@@ -30,6 +30,12 @@ import {
   dragSpeechGroup,
   rotateSpeech,
 } from './interaction-speech.js';
+import {
+  nextAutoColorAppearance,
+  nextManualColorAppearance,
+  nextShapeAppearance,
+  normalizeAppearance,
+} from './appearance.js';
 import { computeMenuPlacement } from './menu-placement.js';
 
 const h = createElement;
@@ -103,6 +109,7 @@ const ZH = {
   'section.material': '材质',
   'section.color': '配色',
   'hint.plush': '按住 Alt 在表面拖动可以梳毛。',
+  'hint.autoColor': '自动配色会随造型使用它的默认颜色。',
   'shape.circle': '圆形',
   'shape.triangle': '三角形',
   'shape.diamond': '菱形',
@@ -122,6 +129,7 @@ const ZH = {
   'material.sticker': '全息贴纸',
   'material.matrix': 'LED 点阵',
   'color.ink': '墨色',
+  'color.auto': '自动配色',
   'color.brown': '棕色',
   'color.red': '红色',
   'color.orange': '橙色',
@@ -213,6 +221,7 @@ const EN = {
   'section.material': 'Finish',
   'section.color': 'Color',
   'hint.plush': 'Hold Alt and drag across the coat to brush.',
+  'hint.autoColor': 'Auto color follows the selected shape default.',
   'shape.circle': 'Circle',
   'shape.triangle': 'Triangle',
   'shape.diamond': 'Diamond',
@@ -232,6 +241,7 @@ const EN = {
   'material.sticker': 'Holo sticker',
   'material.matrix': 'LED matrix',
   'color.ink': 'Ink',
+  'color.auto': 'Auto color',
   'color.brown': 'Brown',
   'color.red': 'Red',
   'color.orange': 'Orange',
@@ -359,18 +369,13 @@ function writeJson(key, value) {
 
 function loadAppearance() {
   const saved = readJson(KEY_APPEARANCE) ?? readJson(LEGACY_KEYS.appearance);
-  if (!saved || typeof saved !== 'object') return { ...DEFAULT_APPEARANCE };
-  const shape = SHAPE_KEYS.includes(saved.shape) ? saved.shape : DEFAULT_APPEARANCE.shape;
-  const material = MATERIAL_KEYS.includes(saved.material) ? saved.material : DEFAULT_APPEARANCE.material;
-  const color = COLOR_KEYS.includes(saved.color)
-    ? saved.color
-    : SHAPE_COLOR.get(shape) || DEFAULT_APPEARANCE.color;
-  return {
-    shape,
-    material,
-    color,
-    colorTouched: saved.colorTouched === true,
-  };
+  return normalizeAppearance(saved, {
+    shapeKeys: SHAPE_KEYS,
+    materialKeys: MATERIAL_KEYS,
+    colorKeys: COLOR_KEYS,
+    shapeColors: SHAPE_COLOR,
+    defaults: DEFAULT_APPEARANCE,
+  });
 }
 
 function loadPosition() {
@@ -927,12 +932,33 @@ const CSS = `
     box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--dsw-alias-label-primary) 24%, transparent);
     cursor: pointer;
   }
+  .awa-bloub-swatch.is-auto {
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background-color: transparent;
+  }
+  .awa-bloub-auto-mark {
+    display: grid;
+    place-items: center;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: var(--dsw-alias-bg-layer-2);
+    color: var(--dsw-alias-label-primary);
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--dsw-alias-label-primary) 24%, transparent);
+  }
+  .awa-bloub-auto-mark svg { display: block; width: 12px; height: 12px; }
   .awa-bloub-swatch:hover {
     box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--dsw-alias-label-primary) 32%, transparent), 0 0 0 2px var(--dsw-alias-bg-overlay);
   }
   .awa-bloub-swatch[aria-pressed="true"] {
     outline: 2px solid var(--dsw-alias-brand-primary);
     outline-offset: 2px;
+  }
+  .awa-bloub-swatch[aria-pressed="true"]:focus-visible {
+    outline: 3px solid var(--dsw-alias-label-primary);
+    outline-offset: 4px;
   }
   .awa-bloub-footer {
     display: flex;
@@ -985,6 +1011,20 @@ function CloseIcon() {
       focusable: false,
     },
     h('path', { d: 'M6 6l12 12M18 6l-12 12' }),
+  );
+}
+
+function AutoColorIcon() {
+  return h(
+    'svg',
+    {
+      viewBox: '0 0 24 24',
+      fill: 'currentColor',
+      'aria-hidden': true,
+      focusable: false,
+    },
+    h('path', { d: 'M12 2.5 14.2 9.8 21.5 12 14.2 14.2 12 21.5 9.8 14.2 2.5 12 9.8 9.8Z' }),
+    h('path', { d: 'M19.2 15.2 20 17.5 22.3 18.3 20 19.1 19.2 21.4 18.4 19.1 16.1 18.3 18.4 17.5Z' }),
   );
 }
 
@@ -1285,11 +1325,7 @@ function BloubPet({ t, theme }) {
 
   function chooseShape(shape) {
     if (!SHAPE_KEYS.includes(shape)) return;
-    setAppearance((previous) => ({
-      ...previous,
-      shape,
-      color: previous.colorTouched ? previous.color : (SHAPE_COLOR.get(shape) || previous.color),
-    }));
+    setAppearance((previous) => nextShapeAppearance(previous, shape, SHAPE_COLOR));
   }
 
   function chooseMaterial(material) {
@@ -1299,7 +1335,11 @@ function BloubPet({ t, theme }) {
 
   function chooseColor(color) {
     if (!COLOR_KEYS.includes(color)) return;
-    setAppearance((previous) => ({ ...previous, color, colorTouched: true }));
+    setAppearance((previous) => nextManualColorAppearance(previous, color));
+  }
+
+  function chooseAutoColor() {
+    setAppearance((previous) => nextAutoColorAppearance(previous, SHAPE_COLOR));
   }
 
   function savePosition() {
@@ -1484,6 +1524,10 @@ function BloubPet({ t, theme }) {
   }
 
   function renderColorPanel() {
+    const autoGradient = COLOR_KEYS
+      .map((key) => SWATCHES.get(key)?.[themeValue])
+      .filter(Boolean)
+      .join(', ');
     return h(
       'div',
       { className: 'awa-bloub-section' },
@@ -1491,6 +1535,20 @@ function BloubPet({ t, theme }) {
       h(
         'div',
         { className: 'awa-bloub-swatches', role: 'group', 'aria-label': t('section.color') },
+        h(
+          'button',
+          {
+            type: 'button',
+            className: 'awa-bloub-swatch is-auto',
+            style: { backgroundImage: `conic-gradient(from 45deg, ${autoGradient})` },
+            'aria-label': t('color.auto'),
+            'aria-pressed': !appearance.colorTouched,
+            'aria-describedby': appearance.colorTouched ? undefined : 'awa-bloub-auto-color-hint',
+            title: t('color.auto'),
+            onClick: chooseAutoColor,
+          },
+          h('span', { className: 'awa-bloub-auto-mark' }, h(AutoColorIcon)),
+        ),
         COLOR_KEYS.map((key) => {
           const swatch = SWATCHES.get(key);
           return h(
@@ -1501,13 +1559,16 @@ function BloubPet({ t, theme }) {
               className: 'awa-bloub-swatch',
               style: { backgroundColor: swatch ? swatch[themeValue] : 'transparent' },
               'aria-label': t(`color.${key}`),
-              'aria-pressed': appearance.color === key,
+              'aria-pressed': appearance.colorTouched && appearance.color === key,
               title: t(`color.${key}`),
               onClick: () => chooseColor(key),
             },
           );
         }),
       ),
+      appearance.colorTouched
+        ? null
+        : h('p', { id: 'awa-bloub-auto-color-hint', className: 'awa-bloub-hint' }, t('hint.autoColor')),
     );
   }
 
@@ -1573,6 +1634,7 @@ function BloubPet({ t, theme }) {
     role: 'button',
     tabIndex: 0,
     'aria-label': petLabel,
+    'aria-keyshortcuts': 'Shift+F10 ContextMenu',
     'aria-haspopup': 'dialog',
     'aria-expanded': menu !== null,
     'aria-controls': menu ? 'awa-bloub-palette' : undefined,

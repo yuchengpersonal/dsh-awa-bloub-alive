@@ -6,6 +6,33 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and uses
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-30
+
+### Added
+
+- An **Auto color** swatch as the first choice in the palette's Color row. The
+  multicolor rounded-square swatch clears a manual color override, restores the
+  current shape's default immediately, and lets later shape changes follow
+  their own defaults again.
+- Pressed-state semantics that distinguish automatic color from an explicit
+  manual swatch selection.
+
+### Changed
+
+- Plugin metadata now describes the exact interaction labels, the Auto color
+  control, Plush brushing, privacy, and what disabling the plugin removes.
+- The Auto color swatch uses its visible hint as an accessible description, and
+  a selected swatch has a clearly separated keyboard-focus ring. The hint is
+  shown only while Auto color is selected, matching the Plush finish hint.
+- Plugin metadata and the pet's keyboard hints document `Shift+F10` or the
+  `ContextMenu` key to open the palette and `Esc` to close it, alongside the
+  privacy, no-network, and no-pomodoro details.
+
+### Fixed
+
+- A saved manual color that is no longer valid now clears the manual flag and
+  falls back to the shape default instead of leaving Auto color unselected.
+
 ## [0.2.1] - 2026-12-30
 
 ### Added
@@ -77,7 +104,8 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and uses
   [dsh-awa-bloub-pet](https://github.com/xia-shang/dsh-awa-bloub-pet) contributors,
   with a custom Canvas renderer and a 25/5 pomodoro timer.
 
-[Unreleased]: https://github.com/yuchengpersonal/dsh-awa-bloub-alive/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/yuchengpersonal/dsh-awa-bloub-alive/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/yuchengpersonal/dsh-awa-bloub-alive/releases/tag/v0.2.2
 [0.2.1]: https://github.com/yuchengpersonal/dsh-awa-bloub-alive/releases/tag/v0.2.1
 [0.2.0]: https://github.com/yuchengpersonal/dsh-awa-bloub-alive/releases/tag/v0.2.0
 [0.1.0]: https://github.com/xia-shang/dsh-awa-bloub-pet/releases/tag/v0.1.0

@@ -28,7 +28,8 @@ The default look is a purple **Cloud** with the **Holo sticker** finish. The ful
 
 - **Drag** the pet to move it. Position is saved relative to the viewport and survives resizing or fullscreen changes.
 - **Click** the pet to cycle through official gestures (hop, laugh, wink, nod, tilt, glance, peek, startle, stretch) with a speech bubble.
-- **Right-click the pet** to open the appearance palette. On a keyboard, focus the pet with `Tab`, then press `Shift+F10` or the `ContextMenu` key; `Esc` closes the palette and returns focus to the pet.
+- **Right-click the pet** to open the Bloub palette. On a keyboard, focus the pet with `Tab`, then press `Shift+F10` or the `ContextMenu` key; `Esc` closes the palette and returns focus to the pet.
+- **Auto color:** choose a swatch in the **Color** row for a manual color that stays across shape changes. Select the first, multicolor **Auto color** swatch to clear that override, restore the current shape's default, and let later shape changes follow their defaults again.
 - **Keyboard gestures:** with the pet focused, `Enter` or `Space` plays the next gesture.
 - **Plush brushing:** with the Plush finish, hold `Alt` (macOS `Option`) and drag across the coat to comb it; press while holding it to leave a dent. A plain drag moves the pet and a plain click plays a gesture, so moving and brushing never fight.
 
@@ -62,7 +63,7 @@ From npm:
 dsh plugin --profile <profile> add dsh-awa-bloub-alive
 ```
 
-Published package page: [npmjs.com/package/dsh-awa-bloub-alive](https://www.npmjs.com/package/dsh-awa-bloub-alive) (`0.2.1`).
+Published package page: [npmjs.com/package/dsh-awa-bloub-alive](https://www.npmjs.com/package/dsh-awa-bloub-alive) (`0.2.2`).
 
 Or install directly from GitHub:
 
