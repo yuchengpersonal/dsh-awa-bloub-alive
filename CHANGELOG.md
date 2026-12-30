@@ -62,6 +62,6 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and uses
   [dsh-awa-bloub-pet](https://github.com/xia-shang/dsh-awa-bloub-pet) contributors,
   with a custom Canvas renderer and a 25/5 pomodoro timer.
 
-[Unreleased]: https://github.com/xia-shang/dsh-awa-bloub-alive/compare/v0.2.0...HEAD
-[0.2.0]: https://github.com/xia-shang/dsh-awa-bloub-alive/releases/tag/v0.2.0
+[Unreleased]: https://github.com/yuchengpersonal/dsh-awa-bloub-alive/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/yuchengpersonal/dsh-awa-bloub-alive/releases/tag/v0.2.0
 [0.1.0]: https://github.com/xia-shang/dsh-awa-bloub-pet/releases/tag/v0.1.0

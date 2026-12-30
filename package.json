@@ -4,7 +4,7 @@
   "description": "A Bloub desktop pet driven by real DeepSeek Harness Agent events and rendered with the official Bloub WebGL player.",
   "type": "module",
   "license": "MIT",
-  "author": "Bloub Alive contributors",
+  "author": "yuchengpersonal",
   "keywords": [
     "deepseek-harness",
     "dsh",
@@ -14,13 +14,13 @@
     "bloub",
     "webgl"
   ],
-  "homepage": "https://github.com/xia-shang/dsh-awa-bloub-alive#readme",
+  "homepage": "https://github.com/yuchengpersonal/dsh-awa-bloub-alive#readme",
   "bugs": {
-    "url": "https://github.com/xia-shang/dsh-awa-bloub-alive/issues"
+    "url": "https://github.com/yuchengpersonal/dsh-awa-bloub-alive/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/xia-shang/dsh-awa-bloub-alive.git"
+    "url": "git+https://github.com/yuchengpersonal/dsh-awa-bloub-alive.git"
   },
   "scripts": {
     "build:client": "node scripts/build-client.mjs",

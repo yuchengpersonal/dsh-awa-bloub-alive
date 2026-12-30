@@ -2,7 +2,7 @@
 
 # Bloub Alive desktop pet
 
-[![CI](https://github.com/xia-shang/dsh-awa-bloub-alive/actions/workflows/ci.yml/badge.svg)](https://github.com/xia-shang/dsh-awa-bloub-alive/actions/workflows/ci.yml)
+[![CI](https://github.com/yuchengpersonal/dsh-awa-bloub-alive/actions/workflows/ci.yml/badge.svg)](https://github.com/yuchengpersonal/dsh-awa-bloub-alive/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/dsh-awa-bloub-alive.svg)](https://www.npmjs.com/package/dsh-awa-bloub-alive)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -60,7 +60,7 @@ From a local checkout, install the package directory through DSH **Plugins → A
 
 ```sh
 dsh plugin --profile <profile> add dsh-awa-bloub-alive
-dsh plugin --profile <profile> add github:xia-shang/dsh-awa-bloub-alive
+dsh plugin --profile <profile> add github:yuchengpersonal/dsh-awa-bloub-alive
 ```
 
 Replace `<profile>` with your DSH profile (`desktop` is typical on Desktop). Disable the plugin row or remove the bundle to remove the pet. On first run, a previous `dsh-awa-bloub-pet:v1` appearance and position are migrated; the old timer and welcome keys are then removed.

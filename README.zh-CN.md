@@ -2,7 +2,7 @@
 
 # Bloub Alive 动态桌宠
 
-[![CI](https://github.com/xia-shang/dsh-awa-bloub-alive/actions/workflows/ci.yml/badge.svg)](https://github.com/xia-shang/dsh-awa-bloub-alive/actions/workflows/ci.yml)
+[![CI](https://github.com/yuchengpersonal/dsh-awa-bloub-alive/actions/workflows/ci.yml/badge.svg)](https://github.com/yuchengpersonal/dsh-awa-bloub-alive/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/dsh-awa-bloub-alive.svg)](https://www.npmjs.com/package/dsh-awa-bloub-alive)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -60,7 +60,7 @@ Host 监听 `agent/status`、`agent/inbox/claimed`、`agent/assistant-stream`、
 
 ```sh
 dsh plugin --profile <profile> add dsh-awa-bloub-alive
-dsh plugin --profile <profile> add github:xia-shang/dsh-awa-bloub-alive
+dsh plugin --profile <profile> add github:yuchengpersonal/dsh-awa-bloub-alive
 ```
 
 把 `<profile>` 换成你的 DSH profile（桌面端通常是 `desktop`）。停用插件行或移除 bundle 即可删除桌宠。首次运行时，会把旧插件 `dsh-awa-bloub-pet:v1` 的外观与位置迁移过来，然后删除旧计时键和旧欢迎键。
