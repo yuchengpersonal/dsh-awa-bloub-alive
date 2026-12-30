@@ -62,6 +62,8 @@ Host 监听 `agent/status`、`agent/inbox/claimed`、`agent/assistant-stream`、
 dsh plugin --profile <profile> add dsh-awa-bloub-alive
 ```
 
+已发布包页面：[npmjs.com/package/dsh-awa-bloub-alive](https://www.npmjs.com/package/dsh-awa-bloub-alive)（`0.2.0`）。
+
 或直接从 GitHub 安装：
 
 ```sh
