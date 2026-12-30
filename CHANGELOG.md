@@ -6,6 +6,21 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and uses
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-30
+
+### Added
+
+- Three localized click-bubble lines for each of the nine user-triggered
+  gestures. Repeated clicks on the same gesture rotate through its lines.
+- Eighteen localized drag-bubble lines grouped by short distance, long distance,
+  left, right, up, and down. Repeated drags in the same group rotate through its
+  lines.
+
+### Changed
+
+- Click and drag bubbles stay visible slightly longer, and their line rotation
+  and drag grouping live in a small tested module.
+
 ## [0.2.0] - 2026-12-30
 
 ### Added
@@ -62,6 +77,7 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and uses
   [dsh-awa-bloub-pet](https://github.com/xia-shang/dsh-awa-bloub-pet) contributors,
   with a custom Canvas renderer and a 25/5 pomodoro timer.
 
-[Unreleased]: https://github.com/yuchengpersonal/dsh-awa-bloub-alive/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/yuchengpersonal/dsh-awa-bloub-alive/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/yuchengpersonal/dsh-awa-bloub-alive/releases/tag/v0.2.1
 [0.2.0]: https://github.com/yuchengpersonal/dsh-awa-bloub-alive/releases/tag/v0.2.0
 [0.1.0]: https://github.com/xia-shang/dsh-awa-bloub-pet/releases/tag/v0.1.0

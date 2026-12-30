@@ -62,7 +62,7 @@ From npm:
 dsh plugin --profile <profile> add dsh-awa-bloub-alive
 ```
 
-Published package page: [npmjs.com/package/dsh-awa-bloub-alive](https://www.npmjs.com/package/dsh-awa-bloub-alive) (`0.2.0`).
+Published package page: [npmjs.com/package/dsh-awa-bloub-alive](https://www.npmjs.com/package/dsh-awa-bloub-alive) (`0.2.1`).
 
 Or install directly from GitHub:
 

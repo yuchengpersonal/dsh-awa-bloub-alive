@@ -24,6 +24,12 @@ import { COLORS, SHAPES } from '@meowsora/bloub-core';
 import { mountAvatar } from '@meowsora/bloub-core/player';
 import fallbackDark from './assets/official-fallback-dark.png';
 import fallbackLight from './assets/official-fallback-light.png';
+import {
+  ACTION_SPEECH,
+  DRAG_SPEECH,
+  dragSpeechGroup,
+  rotateSpeech,
+} from './interaction-speech.js';
 import { computeMenuPlacement } from './menu-placement.js';
 
 const h = createElement;
@@ -50,7 +56,7 @@ const MENU_HEIGHT_ESTIMATE = 540;
 const BUBBLE_MAX_WIDTH = 236;
 const BUBBLE_TOP_OFFSET = 28;
 const WELCOME_MS = 6500;
-const GESTURE_BUBBLE_MS = 2500;
+const GESTURE_BUBBLE_MS = 3200;
 const STATUS_BUBBLE_MS = 3000;
 
 const SHAPE_KEYS = SHAPES.map((shape) => shape.id);
@@ -71,17 +77,6 @@ const ERROR_SCOPES = new Set(['agent', 'tool', 'turn']);
 const THOUGHTS = new Set(['reasoning', 'writing', 'planning']);
 
 const CLICK_ACTIONS = ['hop', 'laugh', 'wink', 'nod', 'tilt', 'glance', 'peek', 'startle', 'stretch'];
-const ACTION_SPEECH = {
-  hop: 'speech.hop',
-  laugh: 'speech.laugh',
-  wink: 'speech.wink',
-  nod: 'speech.nod',
-  tilt: 'speech.tilt',
-  glance: 'speech.glance',
-  peek: 'speech.peek',
-  startle: 'speech.startle',
-  stretch: 'speech.stretch',
-};
 const STATUS_GESTURES = {
   listening: 'nod',
   waiting: 'tilt',
@@ -158,16 +153,51 @@ const ZH = {
   'status.tool.agent': '协作中',
   'status.tool.other': '使用工具',
   'speech.welcome': '嗨，我是 Bloub！我会跟着 Agent 的真实工作状态呼吸、思考、忙碌和庆祝。点我互动，右键我可以换造型。',
-  'speech.hop': '蹦一下，精神满满！',
-  'speech.laugh': '哈哈，真开心！',
-  'speech.wink': '收到你的信号啦。',
-  'speech.nod': '嗯嗯，我在听。',
-  'speech.tilt': '咦，有点意思。',
-  'speech.glance': '我去看看那边。',
-  'speech.peek': '偷偷看一眼。',
-  'speech.startle': '哇！吓我一跳。',
-  'speech.stretch': '伸个大懒腰！',
-  'speech.drag': '换个位置，视野更好！',
+  'speech.hop.1': '蹦一下，把好心情弹起来！',
+  'speech.hop.2': '嘿咻！我又充满电啦。',
+  'speech.hop.3': '跳一跳，陪你一起元气满满。',
+  'speech.laugh.1': '哈哈，被你逗开心啦！',
+  'speech.laugh.2': '嘿嘿，今天的快乐又多了一点。',
+  'speech.laugh.3': '笑一笑，灵感说不定就来了。',
+  'speech.wink.1': '收到你的信号啦，眨个眼回应你。',
+  'speech.wink.2': '偷偷告诉你：我一直都在。',
+  'speech.wink.3': '眨眼确认，今天也请多指教。',
+  'speech.nod.1': '嗯嗯，我在听，你继续说。',
+  'speech.nod.2': '点头表示同意，这个想法不错。',
+  'speech.nod.3': '收到啦，我记在心里了。',
+  'speech.tilt.1': '咦，这道题有点意思，让我歪头想想。',
+  'speech.tilt.2': '歪一下脑袋，换个角度看看你。',
+  'speech.tilt.3': '嗯？好像发现了什么好玩的。',
+  'speech.glance.1': '我去那边看一眼，马上回来。',
+  'speech.glance.2': '先瞄一眼旁边，确认没有漏掉什么。',
+  'speech.glance.3': '视线扫过去——嗯，那里一切正常。',
+  'speech.peek.1': '偷偷看一眼，你在忙什么呀？',
+  'speech.peek.2': '探个小脑袋，我就看看不说话。',
+  'speech.peek.3': '被我看到了吧，你在认真工作呢。',
+  'speech.startle.1': '哇！吓我一跳，发生什么啦？',
+  'speech.startle.2': '咦！这个转折有点突然。',
+  'speech.startle.3': '哎呀，我的眼睛都瞪大了！',
+  'speech.stretch.1': '伸个大懒腰，把肩膀放松一下。',
+  'speech.stretch.2': '呼——舒展一下，感觉真好。',
+  'speech.stretch.3': '来个长长的伸展，再陪你继续。',
+  'speech.drag.short.1': '轻轻挪一点，位置刚刚好。',
+  'speech.drag.short.2': '小步调整一下，这样更顺手。',
+  'speech.drag.short.3': '就挪一点点，我找到舒服的位置啦。',
+  'speech.drag.long.1': '大搬家完成！新位置已经记住啦。',
+  'speech.drag.long.2': '一口气挪了这么远，这里视野真不错！',
+  'speech.drag.long.3': '跨了一大步，这个新据点我喜欢。',
+  'speech.drag.left.1': '往左挪一点，陪你换个角度看屏幕。',
+  'speech.drag.left.2': '左边这个位置不错，我看得更清楚啦。',
+  'speech.drag.left.3': '向左靠靠，离你的思路近一点。',
+  'speech.drag.right.1': '往右一点，我在这儿安静陪你。',
+  'speech.drag.right.2': '右边视野很好，就待这儿啦。',
+  'speech.drag.right.3': '挪到右侧，继续给你加油。',
+  'speech.drag.up.1': '往上挪一点，离你的文字近一些。',
+  'speech.drag.up.2': '高处视野好，我在这里看着你。',
+  'speech.drag.up.3': '升到新位置，继续陪你专注。',
+  'speech.drag.down.1': '往下挪一点，给你留出更多空间。',
+  'speech.drag.down.2': '下面这个位置很舒服，就这儿吧。',
+  'speech.drag.down.3': '往下歇歇脚，我继续守在角落。',
   'speech.positionReset': '已经回到右下角啦。',
   'speech.agent.waiting': '我停在这儿，等你确认一下。',
   'speech.agent.done': '搞定啦！',
@@ -233,16 +263,51 @@ const EN = {
   'status.tool.agent': 'Coordinating',
   'status.tool.other': 'Using a tool',
   'speech.welcome': "Hi, I'm Bloub! I breathe, think, busy myself, and celebrate along with real Agent activity. Click me to play, or right-click me to change my look.",
-  'speech.hop': 'Boing! Feeling bouncy.',
-  'speech.laugh': 'Hee hee, that feels good!',
-  'speech.wink': 'Signal received.',
-  'speech.nod': "Mm-hm, I'm listening.",
-  'speech.tilt': "Hm, that's interesting.",
-  'speech.glance': "Let me take a look over there.",
-  'speech.peek': 'Just a little peek.',
-  'speech.startle': 'Whoa! You startled me.',
-  'speech.stretch': 'Big stretch!',
-  'speech.drag': 'New spot, better view!',
+  'speech.hop.1': 'Boing! Bouncing my good mood back up.',
+  'speech.hop.2': 'Heave-ho! Fully recharged again.',
+  'speech.hop.3': 'A little hop to keep you company.',
+  'speech.laugh.1': 'Haha, you made my day!',
+  'speech.laugh.2': 'Hee hee, a little more joy today.',
+  'speech.laugh.3': 'A good laugh might just bring the next idea.',
+  'speech.wink.1': "Signal received—here's a wink back.",
+  'speech.wink.2': "A tiny wink: I'm always here.",
+  'speech.wink.3': "Wink confirmed. Let's have a good day.",
+  'speech.nod.1': "Mm-hm, I'm listening—go on.",
+  'speech.nod.2': 'Nodding along; that sounds like a good idea.',
+  'speech.nod.3': "Got it, I'll keep that in mind.",
+  'speech.tilt.1': "Ooh, that's interesting—let me tilt my head and think.",
+  'speech.tilt.2': 'A little head tilt to see things from your angle.',
+  'speech.tilt.3': 'Hm? I think I just noticed something fun.',
+  'speech.glance.1': 'Let me glance over there—back in a moment.',
+  'speech.glance.2': 'A quick peek to make sure nothing was missed.',
+  'speech.glance.3': 'Scanning the side—yep, all clear over there.',
+  'speech.peek.1': 'Just a little peek—what are you working on?',
+  'speech.peek.2': "Popping my head out; I'll just watch quietly.",
+  'speech.peek.3': 'Caught you! You are concentrating so nicely.',
+  'speech.startle.1': 'Whoa! You startled me—what happened?',
+  'speech.startle.2': 'Oh! That took a sudden turn.',
+  'speech.startle.3': 'Eek, my eyes went wide!',
+  'speech.stretch.1': 'Big stretch—time to loosen those shoulders.',
+  'speech.stretch.2': 'Phew, a good stretch feels wonderful.',
+  'speech.stretch.3': 'A long little stretch before we carry on.',
+  'speech.drag.short.1': 'Just a tiny nudge—this spot feels just right.',
+  'speech.drag.short.2': 'A small adjustment makes it handier.',
+  'speech.drag.short.3': "A tiny move and I'm comfy again.",
+  'speech.drag.long.1': "Big move complete! I've saved the new spot.",
+  'speech.drag.long.2': 'That was quite a journey—the view is great here!',
+  'speech.drag.long.3': 'One giant leap, and I love this new base.',
+  'speech.drag.left.1': 'Nudging left to give us a fresh angle.',
+  'speech.drag.left.2': 'This left-hand spot is nice—I can see better.',
+  'speech.drag.left.3': 'Leaning left to stay close to your ideas.',
+  'speech.drag.right.1': 'A little to the right, quietly keeping you company.',
+  'speech.drag.right.2': "The right side has a lovely view—I'll stay here.",
+  'speech.drag.right.3': 'Moving right to cheer you on from here.',
+  'speech.drag.up.1': 'Moving up to be closer to your words.',
+  'speech.drag.up.2': "A higher view—I'll watch over you from here.",
+  'speech.drag.up.3': "Up to a new spot; let's stay focused together.",
+  'speech.drag.down.1': 'Moving down to give you a little more room.',
+  'speech.drag.down.2': "This lower spot is comfy—I'll settle here.",
+  'speech.drag.down.3': "Down here I'll rest my feet and keep watch.",
   'speech.positionReset': 'Back in the bottom-right corner.',
   'speech.agent.waiting': "I'll wait right here until you confirm.",
   'speech.agent.done': 'All done!',
@@ -957,6 +1022,8 @@ function BloubPet({ t, theme }) {
   const bubbleTimerRef = useRef(null);
   const menuWasOpenRef = useRef(false);
   const clickIndexRef = useRef(0);
+  const actionSpeechCursorsRef = useRef({});
+  const dragSpeechCursorsRef = useRef({});
   const previousStatusRef = useRef(null);
   const warnedRef = useRef(false);
 
@@ -994,7 +1061,8 @@ function BloubPet({ t, theme }) {
     const action = CLICK_ACTIONS[clickIndexRef.current % CLICK_ACTIONS.length];
     clickIndexRef.current += 1;
     playGesture(action);
-    showBubble(ACTION_SPEECH[action], GESTURE_BUBBLE_MS);
+    const speechKey = rotateSpeech(actionSpeechCursorsRef.current, action, ACTION_SPEECH[action]);
+    showBubble(speechKey, GESTURE_BUBBLE_MS);
   }
 
   const presentation = avatarPresentation(snapshot, connection);
@@ -1310,8 +1378,12 @@ function BloubPet({ t, theme }) {
     if (drag.moved) {
       savePosition();
       const current = posRef.current;
-      if (Math.hypot(current.x - drag.originX, current.y - drag.originY) > 14) {
-        showBubble('speech.drag', GESTURE_BUBBLE_MS);
+      const dx = current.x - drag.originX;
+      const dy = current.y - drag.originY;
+      if (Math.hypot(dx, dy) > 14) {
+        const group = dragSpeechGroup(dx, dy);
+        const speechKey = rotateSpeech(dragSpeechCursorsRef.current, group, DRAG_SPEECH[group]);
+        showBubble(speechKey, GESTURE_BUBBLE_MS + 400);
       }
     } else {
       triggerInteraction();
